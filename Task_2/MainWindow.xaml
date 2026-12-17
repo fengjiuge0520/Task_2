@@ -5,8 +5,20 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:hc="https://handyorg.github.io/handycontrol"
         xmlns:local="clr-namespace:Task_2"
+        xmlns:converters="clr-namespace:Task_2.Converters"
         mc:Ignorable="d"
         Title="MainWindow" Height="1000" Width="800">
+    <Window.Resources>
+
+        <!-- 布尔值转颜色 -->
+        <converters:BoolToBrushConverter
+        x:Key="BoolToBrushConverter"/>
+
+        <!-- 布尔值转文字 -->
+        <converters:BoolToTextConverter
+        x:Key="BoolToTextConverter"/>
+
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="80"/>
@@ -20,9 +32,51 @@
         </Grid.ColumnDefinitions>
         
         <TextBlock Grid.Column="0" Grid.Row="0" Text="设备监控面板" VerticalAlignment="Center" HorizontalAlignment="Center"/>
-        <Button Grid.Column="1" Grid.Row="0" Content="刷新" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,20,0"/>
+        <StackPanel Grid.Column="1" Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,20,0">
+            <Ellipse Width="15" Height="15" Fill="{Binding SelectedDevice.IsConnected,Converter={StaticResource BoolToBrushConverter},FallbackValue=Gray,Mode=OneWay}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBlock VerticalAlignment="Center" Margin="0,0,10,0" Text="{Binding SelectedDevice.IsConnected,Converter={StaticResource BoolToTextConverter},FallbackValue=未选择设备,Mode=OneWay}"/>
+            <Button Content="连接" Command="{Binding ConnectCommand}" Margin="0,0,10,0"/>
+            <Button Content="断开" Command="{Binding DisconnectCommand}" Margin="0,0,10,0"/>
+            <Button Content="刷新" Command="{Binding RefreshCommand}" Margin="0,0,10,0"/>
+        </StackPanel>
 
-        <ListBox Grid.Row="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}" DisplayMemberPath="Name"/>
+        <ListBox Grid.Row="1" Grid.Column="0" ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}" HorizontalContentAlignment="Stretch">
+
+            <ListBox.ItemTemplate>
+
+                <DataTemplate>
+
+                    <Grid Margin="5,8">
+
+                        <!-- 定义三列 -->
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- 第一列：设备图标 -->
+                        <TextBlock  Grid.Column="0" Text="⚙" FontSize="22" VerticalAlignment="Center" Margin="0,0,8,0" Style="{StaticResource DeviceTextStyle}"/>
+
+                        <!-- 第二列：设备名称和IP -->
+                        <StackPanel Grid.Column="1">
+
+                            <TextBlock  Text="{Binding Name}" FontSize="14" FontWeight="Bold" Style="{StaticResource DeviceTextStyle}"/>
+
+                            <TextBlock  Text="{Binding IpAddress}" FontSize="12" Margin="0,4,0,0" Style="{StaticResource DeviceTextStyle}"/>
+
+                        </StackPanel>
+
+                        <!-- 第三列：设备状态灯 -->
+                        <Ellipse Grid.Column="2" Width="10" Height="10" Margin="5,0" VerticalAlignment="Center" Fill="{Binding IsConnected,Converter={StaticResource BoolToBrushConverter}}"/>
+
+                    </Grid>
+
+                </DataTemplate>
+
+            </ListBox.ItemTemplate>
+
+        </ListBox>
 
         <ScrollViewer Grid.Column="1" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="10">
             <Grid>
