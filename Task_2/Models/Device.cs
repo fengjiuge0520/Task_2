@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Task_2.Models
 {
-    public class Device
+    public  class Device
     {
         public string Name { get; set; } = string.Empty;
 

@@ -38,6 +38,8 @@
             <Button Content="连接" Command="{Binding ConnectCommand}" Margin="0,0,10,0"/>
             <Button Content="断开" Command="{Binding DisconnectCommand}" Margin="0,0,10,0"/>
             <Button Content="刷新" Command="{Binding RefreshCommand}" Margin="0,0,10,0"/>
+            <Button Content="读取设备" Command="{Binding ReadAllCommand}" Margin="0,0,10,0"/>
+            <Button Content="取消读取" Command="{Binding ReadAllCancelCommand}" Margin="0,0,10,0"/>
         </StackPanel>
 
         <ListBox Grid.Row="1" Grid.Column="0" ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice, Mode=TwoWay}" HorizontalContentAlignment="Stretch">
@@ -92,12 +94,64 @@
                 <TextBlock Grid.Row="1" Text="{Binding SelectedDevice.Name}" Margin="0,10,0,0"/>
                 <TextBlock Grid.Row="2" Text="{Binding SelectedDevice.IpAddress}" Margin="0,10,0,0"/>
                 <TextBlock Grid.Row="3" Text="{Binding SelectedDevice.IsConnected}" Margin="0,10,0,0"/>
-                <TextBlock Grid.Row="4" Text="运行日志" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,20,0,0"/>
+                <StackPanel Grid.Row="4" Margin="0,20,0,0">
+
+                    <!-- 进度提示文字 -->
+                    <TextBlock Text="{Binding ProgressText}" Margin="0,0,0,10"/>
+
+                    <!-- 读取进度条 -->
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding ReadProgress, Mode=OneWay}" Height="20"/>
+
+                    <!-- 线程实验 -->
+                    <TextBlock Text="线程实验" Margin="0,20,0,10"/>
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <Button Content="实验一" Click="ButtonTest1_Click" Margin="0,0,10,0"/>
+
+                        <Button Content="实验二" Click="ButtonTest2_Click" Margin="0,0,10,0"/>
+
+                        <Button Content="实验三" Click="ButtonTest3_Click" Margin="0,0,10,0"/>
+
+                    </StackPanel>
+
+                    <!-- 全局异常实验 -->
+                    <TextBlock Text="全局异常实验" Margin="0,20,0,10"/>
+
+                    <StackPanel Orientation="Horizontal">
+
+                        <Button Content="普通异常实验" Click="ButtonException_Click" Margin="0,0,10,0"/>
+
+                        <Button Content="异步异常实验" Click="ButtonAsyncException_Click" Margin="0,0,10,0"/>
+
+                    </StackPanel>
+
+                    <!-- 用于测试跨线程操作的控件 -->
+                    <TextBlock x:Name="TestTextBlock" Text="等待实验" FontSize="16" Margin="0,10,0,10"/>
+
+                    <!-- 运行日志标题 -->
+                    <TextBlock Text="运行日志" Margin="0,20,0,0"/>
+
+                </StackPanel>
+                
+                
+                <!-- 日志列表 -->
+                <ListBox x:Name="LogListBox" Grid.Row="5" ItemsSource="{Binding Logs}" MaxHeight="200" Margin="0,10,0,0">
+
+                </ListBox>
             </Grid>
         </ScrollViewer>
-        
-        <TextBlock Grid.Column="0" Grid.Row="3" Text="当前状态：" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="10,0,0,0"/>
-        <TextBlock Grid.Column="0" Grid.Row="3" Text="{Binding StatusText}" VerticalAlignment="Center" Margin="80,0,0,0"/>
+
+        <!-- 底部状态栏 -->
+        <StackPanel x:Name="StatusBarPanel" Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
+
+            <TextBlock Text="当前状态："/>
+
+            <TextBlock Text="{Binding StatusText}"/>
+
+            <Button Content="查询设备数量" Command="{Binding QueryDeviceCountCommand}" VerticalAlignment="Center" Margin="20,0,0,0"/>
+
+        </StackPanel>
 
     </Grid>
 </Window>
